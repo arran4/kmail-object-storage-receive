@@ -33,7 +33,8 @@ private Q_SLOTS:
         QTest::newRow("suffix-case-sensitive") << u"in/"_s << u".eml"_s << true << u"in/abc.EML"_s << false;
         QTest::newRow("suffix-missing") << u"in/"_s << u".eml"_s << true << u"in/abc"_s << false;
         QTest::newRow("marker") << u"in/"_s << u""_s << true << u"in/sub/"_s << false;
-        QTest::newRow("prefix-itself") << u"in"_s << u""_s << true << u"in"_s << false;
+        QTest::newRow("literal-prefix-itself") << u"in"_s << u""_s << true << u"in"_s << true;
+        QTest::newRow("empty-key") << u""_s << u""_s << true << u""_s << false;
         QTest::newRow("unicode") << u"收件/"_s << u""_s << true << u"收件/邮件"_s << true;
         QTest::newRow("opaque-key") << u"in/"_s << u""_s << true << u"in/../mail"_s << true;
     }

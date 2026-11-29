@@ -11,7 +11,7 @@ bool MaildropSelection::includes(QStringView key) const
         return false;
     }
     const auto relative = key.sliced(prefix.size());
-    if (relative.isEmpty() || (!recursive && relative.contains(u'/'))) {
+    if (!recursive && relative.contains(u'/')) {
         return false;
     }
     return suffix.isEmpty() || key.endsWith(suffix, Qt::CaseSensitive);

@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR LGPL-2.1-or-later
 
 An independent, native KDE PIM 6 receiving resource for raw email stored in Amazon S3, Cloudflare R2 or another S3-compatible object store. The aim is POP3-like delivery into an existing mail folder, not a remotely mounted mailbox or a sending transport.
 
-**Development status:** initial foundation only. The receiving account, network operations and installation are not implemented yet. Do not point development builds at production mail.
+**Development status.** The foundation includes maildrop key selection and a read-only S3 client for listing objects, reading metadata and downloading raw messages. The KMail receiving account and installation are planned. Do not point development builds at production mail.
 
 ## Intended use
 
@@ -26,7 +26,7 @@ No bridge migration, sending, mandatory envelope sidecars, AWS SDK, external ser
 
 ## Building the foundation
 
-Requires CMake, a C++20 compiler and Qt 6 Core (Qt Test for tests). Later resource integration will require the installed KDE PIM development packages and ECM.
+Requires CMake, a C++20 compiler, Qt 6 Core and Qt 6 Network. Building the tests also requires Qt Test. Later resource integration will require the installed KDE PIM development packages and ECM.
 
 ```sh
 cmake -S . -B build -DBUILD_TESTING=ON
@@ -34,7 +34,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-The initial tests only cover key selection, not network or KDE integration. The README will contain tested setup instructions, example SES receipt and IAM policies, R2 Email Worker and configuration examples. User-facing documentation will be installed with the eventual package and linked from the account configuration. No automatic cloud provisioning is planned.
+The foundation tests cover key selection, request signing and read-only storage operations against mock servers on loopback. The README will contain tested setup instructions, example SES receipt and IAM policies, R2 Email Worker and configuration examples. User-facing documentation will be installed with the eventual package and linked from the account configuration. No automatic cloud provisioning is planned.
 
 ## References and support
 
